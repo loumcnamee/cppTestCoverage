@@ -4,16 +4,12 @@
 #include <iostream>
 #include <vector>
 
-#include "Inventory.h"
-#include "date.h"
+#include "Date.h"
+
 
 int main()
 {
-    std::cout << "Starting Inventory Management Application..." << std::endl; 
-
-    Inventory& myInventory = Inventory::getInstance();
-
-    std::cout << "Library has " << myInventory.size() << "items " << std::endl;
+    std::cout << "Starting Application..." << std::endl; 
 
     ItemDate date1 = ItemDate(12,21,2021);
 
@@ -29,7 +25,7 @@ int main()
 
    std::cout << "a = " << a << '\n';
 
-    std::cout << "Closing Inventory Management Application" << std::endl;
+    std::cout << "Closing Application" << std::endl;
 
 }
 

@@ -21,6 +21,12 @@ enable_testing()
 
 add_executable(aTest aTest01.cpp)
 
+# Add coverage flags if COVERAGE is ON
+if(COVERAGE AND (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang"))
+  target_compile_options(aTest PRIVATE --coverage -O0 -g)
+  target_link_libraries(aTest PRIVATE --coverage)
+endif()
+
 target_link_libraries(
   aTest LINK_PUBLIC gtest_main
 )
