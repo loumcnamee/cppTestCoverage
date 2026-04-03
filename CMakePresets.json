@@ -2,7 +2,7 @@
     "version": 8,
     "configurePresets": [
         {
-            "name": "gcc-linux",
+            "name": "gnu-linux",
             "displayName": "gcc 14.2.0-x86_64-linux-gnu",
             "description": "Using compilers: C = /usr/bin/cc, CXX = /usr/bin/g++",
             "binaryDir": "${sourceDir}/build/${presetName}",
@@ -10,19 +10,21 @@
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/cc",
                 "CMAKE_CXX_COMPILER": "/usr/bin/g++",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "COVERAGE": "ON"
             }
         },
         {
             "name": "clang-linux",
-            "displayName": "clang 14.2.0-x86_64-w64-windows-gnu (ucrt64)",
+            "displayName": "clang 14.2.0-x86_64-linux-gnu",
             "description": "Using compilers: C = /usr/bin/clang, CXX = /usr/bin/clang++",
             "binaryDir": "${sourceDir}/build/${presetName}",
             "cacheVariables": {
                 "CMAKE_INSTALL_PREFIX": "${sourceDir}/install/${presetName}",
                 "CMAKE_C_COMPILER": "/usr/bin/clang",
                 "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "COVERAGE": "ON"
             }
         }
     ]

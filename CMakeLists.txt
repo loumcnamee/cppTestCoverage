@@ -1,7 +1,11 @@
 
 cmake_minimum_required(VERSION 3.14)
 
+
 project(cmake_template VERSION 0.1.0 LANGUAGES C CXX)
+
+# Enable CTest for the whole project
+enable_testing()
 
 # === Coverage Option ===
 option(COVERAGE "Enable coverage reporting with gcov/lcov" OFF)
@@ -32,8 +36,8 @@ if(COVERAGE AND (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang"))
 		add_custom_target(coverage
 			COMMAND ${LCOV_PATH} --directory . --zerocounters
 			COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
-			COMMAND ${LCOV_PATH} --directory . --capture --output-file coverage.info
-			COMMAND ${LCOV_PATH} --remove coverage.info '/usr/*' '*/test/*' '*/aTest/*' --output-file coverage.info.cleaned
+			COMMAND ${LCOV_PATH} --directory . --capture --output-file coverage.info --ignore-errors mismatch
+			   COMMAND ${LCOV_PATH} --remove coverage.info '/usr/*' '*/aTest/*' --output-file coverage.info.cleaned
 			COMMAND ${GENHTML_PATH} coverage.info.cleaned --output-directory coverage
 			WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 			COMMENT "Generating coverage report with lcov/genhtml"

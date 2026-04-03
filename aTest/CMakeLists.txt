@@ -19,6 +19,7 @@ FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 
+
 add_executable(aTest aTest01.cpp)
 
 # Add coverage flags if COVERAGE is ON
@@ -34,9 +35,9 @@ target_link_libraries(
   aTest LINK_PUBLIC aLib
 )
 
-include(GoogleTest)
-gtest_add_tests(aTest "" aTest01.cpp)
-#gtest_discover_tests(aTest)
+
+# Register the test executable with CTest
+add_test(NAME aTest COMMAND aTest)
 
 #target_include_directories (InvTest PUBLIC "C://git//googletest//googletest//include")
 
