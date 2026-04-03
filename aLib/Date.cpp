@@ -3,38 +3,38 @@
 ItemDate::ItemDate()
 {
   //Initialize variables.
-  month = 0, day = 0, year = 0;
+  month = 1, day = 1, year = 2000;
 }
 ItemDate::ItemDate(unsigned int Month, unsigned int Day, unsigned int Year)
 {
-  month = Month;
-  day = Day;
-  year = Year;
+  setMonth(Month);
+  setDay(Day);
+  setYear(Year);
 }
 void ItemDate::setDay(unsigned int d)
 {
-  if (d < 1 && d > 31)
-    cout << "The day is invalid" << endl;
-  else
+  if (d < 1 || d > 31) {
+    throw std::out_of_range("The day is invalid");
+  } else {
     day = d;
-
+  }
 }
 void ItemDate::setMonth(unsigned int m)
 {
-  if (m < 1 && m > 12)
-    cout << "The month is invalid" << endl;
-  else
+  if (m < 1 || m > 12) {
+    throw std::out_of_range("The month is invalid");
+  } else {
     month = m;
-
+  }
 }
 void ItemDate::setYear(unsigned int y)
 {
-  if (y < 1950 && y > 2020)
-    cout << "The year is invalid" << endl;
-  else
+  if (y < 0 || y > 9999) {
+    throw std::out_of_range("The year is invalid");
+  } else {
     year = y;
+  }
 }
-
 
 unsigned int ItemDate::getYear() const
  {
@@ -50,23 +50,23 @@ unsigned int ItemDate::getDay() const
     return day;
 }
 
-void ItemDate::showDate1()
+std::string ItemDate::DateToStringAsNum()
 {
-  cout << month << " /" << day << " /" << year << endl;
+  return std::to_string(month) + " /" + std::to_string(day) + " /" + std::to_string(year);
 }
-void ItemDate::showDate2()
+std::string ItemDate::showDate2()
 {
   string monthName[] = { "January", "February", "March",
     "April", "May", "June", "July",
     "August", "September", "October",
     "November", "December" };
-  cout << monthName[month - 1] << "  " << day << "  " << year << endl;
+  return monthName[month - 1] + std::string("  ") + std::to_string(day) + "  " + std::to_string(year);
 }
-void ItemDate::showDate3()
+std::string ItemDate::showDate3()
 {
   string monthName[] = { "January", "February", "March",
     "April", "May", "June", "July",
     "August", "September", "October",
     "November", "December" };
-  cout << day << "  " << monthName[month - 1] << "  " << year << endl;
+  return std::to_string(day) + "  " + monthName[month - 1] + "  " + std::to_string(year);
 }

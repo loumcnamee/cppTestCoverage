@@ -27,7 +27,7 @@ public:
   void setDay(unsigned int);
   void setMonth(unsigned int);
   void setYear(unsigned int);
-  void showDate1();
-  void showDate2();
-  void showDate3();
+  std::string DateToStringAsNum();
+  std::string showDate2();
+  std::string showDate3();
 };
