@@ -37,7 +37,7 @@ if(COVERAGE AND (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang"))
 			COMMAND ${LCOV_PATH} --directory . --zerocounters
 			COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
 			COMMAND ${LCOV_PATH} --directory . --capture --output-file coverage.info --ignore-errors mismatch
-			   COMMAND ${LCOV_PATH} --remove coverage.info '/usr/*' '*/aTest/*' --output-file coverage.info.cleaned
+			COMMAND ${LCOV_PATH} --remove coverage.info '/usr/*' '*/aTest/*' '*/include/gtest/*' 'src'  --output-file coverage.info.cleaned
 			COMMAND ${GENHTML_PATH} coverage.info.cleaned --output-directory coverage
 			WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 			COMMENT "Generating coverage report with lcov/genhtml"
